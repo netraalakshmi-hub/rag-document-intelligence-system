@@ -1,0 +1,225 @@
+/* ===========================
+   Dashboard Layout
+=========================== */
+
+.dashboard-container{
+    display:flex;
+    min-height:100vh;
+    background:#f8fafc;
+}
+
+.dashboard-main{
+    flex:1;
+    margin-left:270px;
+}
+
+.dashboard-content{
+    padding:35px;
+}
+
+/* ===========================
+   Welcome Section
+=========================== */
+
+.welcome-section{
+    margin-bottom:35px;
+}
+
+.welcome-section h1{
+    font-size:36px;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.welcome-section p{
+    color:#64748b;
+    font-size:17px;
+}
+
+/* ===========================
+   Statistics Grid
+=========================== */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-bottom:35px;
+}
+
+/* ===========================
+   Dashboard Row
+=========================== */
+
+.dashboard-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+.dashboard-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+    border:1px solid #e5e7eb;
+
+}
+
+.dashboard-card h2{
+
+    margin-bottom:25px;
+
+    color:#0f172a;
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.primary-btn{
+
+    width:100%;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    margin-bottom:15px;
+
+    transition:.3s;
+
+}
+
+.primary-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.secondary-btn{
+
+    width:100%;
+
+    background:white;
+
+    border:2px solid #2563eb;
+
+    color:#2563eb;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.secondary-btn:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+/* ===========================
+   Recent Documents
+=========================== */
+
+.document-list{
+
+    list-style:none;
+
+    padding:0;
+
+}
+
+.document-list li{
+
+    padding:15px;
+
+    border-radius:10px;
+
+    margin-bottom:12px;
+
+    background:#f8fafc;
+
+    border:1px solid #e5e7eb;
+
+    transition:.3s;
+
+}
+
+.document-list li:hover{
+
+    background:#eff6ff;
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:1200px){
+
+.stats-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.dashboard-row{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.dashboard-main{
+    flex:1;
+    width:calc(100% - 280px);
+    margin-left:280px;
+    background:#f8fafc;
+}
+
+.stats-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.dashboard-content{
+
+padding:20px;
+
+}
+
+}

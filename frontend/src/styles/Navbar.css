@@ -1,0 +1,133 @@
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar{
+    height:80px;
+    width:100%;
+    background:#ffffff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 35px;
+    box-sizing:border-box;
+    border-bottom:1px solid #e5e7eb;
+}
+.navbar-left h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #111827;
+    font-weight: 700;
+}
+
+.navbar-left p {
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* ===========================
+   SEARCH
+=========================== */
+
+.search-box {
+    width: 320px;
+    height: 45px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+}
+
+.search-icon {
+    color: #64748b;
+    margin-right: 12px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+    font-size: 15px;
+}
+
+/* ===========================
+   NOTIFICATION
+=========================== */
+
+.notification {
+    width: 46px;
+    height: 46px;
+    background: #f8fafc;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: .3s;
+    border: 1px solid #e5e7eb;
+}
+
+.notification:hover {
+    background: #eff6ff;
+}
+
+.notification svg {
+    font-size: 18px;
+    color: #334155;
+}
+
+.notification-dot {
+    width: 9px;
+    height: 9px;
+    background: #ef4444;
+    border-radius: 50%;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+/* ===========================
+   USER PROFILE
+=========================== */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.user-profile h4 {
+    margin: 0;
+    color: #111827;
+    font-size: 16px;
+}
+
+.user-profile small {
+    color: #64748b;
+    font-size: 13px;
+}
