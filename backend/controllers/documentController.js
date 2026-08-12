@@ -1,47 +1,267 @@
 const fs = require("fs");
+const path = require("path");
+
 const pdf = require("pdf-parse");
+const mammoth = require("mammoth");
+const XLSX = require("xlsx");
+const Tesseract = require("tesseract.js");
+
 const db = require("../config/db");
-const { generateEmbedding } = require("../services/embeddingService");
+
+const {
+    generateEmbedding
+} = require("../services/embeddingService");
+
 
 // ============================================
-// Upload Document
+// EXTRACT TEXT FROM FILE
+// ============================================
+
+const extractText = async (file) => {
+
+    const filePath = file.path;
+
+    const extension = path
+        .extname(file.originalname)
+        .toLowerCase();
+
+
+    // ========================================
+    // TXT
+    // ========================================
+
+    if (extension === ".txt") {
+
+        return fs.readFileSync(
+            filePath,
+            "utf8"
+        );
+
+    }
+
+
+    // ========================================
+    // PDF
+    // ========================================
+
+    if (extension === ".pdf") {
+
+        const buffer = fs.readFileSync(
+            filePath
+        );
+
+        const pdfData = await pdf(buffer);
+
+        return pdfData.text || "";
+
+    }
+
+
+    // ========================================
+    // WORD DOCX
+    // ========================================
+
+    if (extension === ".docx") {
+
+        const result = await mammoth.extractRawText({
+
+            path: filePath
+
+        });
+
+        return result.value || "";
+
+    }
+
+
+    // ========================================
+    // EXCEL XLS / XLSX
+    // ========================================
+
+    if (
+        extension === ".xlsx" ||
+        extension === ".xls"
+    ) {
+
+        const workbook = XLSX.readFile(
+            filePath
+        );
+
+        let excelText = "";
+
+
+        workbook.SheetNames.forEach(
+            (sheetName) => {
+
+                const sheet =
+                    workbook.Sheets[sheetName];
+
+                const sheetText =
+                    XLSX.utils.sheet_to_csv(
+                        sheet
+                    );
+
+                excelText +=
+                    `\nSheet: ${sheetName}\n`;
+
+                excelText += sheetText;
+
+                excelText += "\n";
+
+            }
+        );
+
+
+        return excelText;
+
+    }
+
+
+    // ========================================
+    // IMAGE OCR
+    // ========================================
+
+    if (
+        extension === ".jpg" ||
+        extension === ".jpeg" ||
+        extension === ".png"
+    ) {
+
+        console.log(
+            "Starting OCR for:",
+            file.originalname
+        );
+
+
+        const result =
+            await Tesseract.recognize(
+
+                filePath,
+
+                "eng",
+
+                {
+
+                    logger: (info) => {
+
+                        if (
+                            info.status ===
+                            "recognizing text"
+                        ) {
+
+                            console.log(
+                                `OCR Progress: ${Math.round(
+                                    info.progress * 100
+                                )}%`
+                            );
+
+                        }
+
+                    }
+
+                }
+
+            );
+
+
+        return result.data.text || "";
+
+    }
+
+
+    // ========================================
+    // UNSUPPORTED
+    // ========================================
+
+    throw new Error(
+        "Unsupported file format"
+    );
+
+};
+
+
+// ============================================
+// UPLOAD DOCUMENT
 // ============================================
 
 exports.uploadDocument = async (req, res) => {
 
     try {
 
+        // ====================================
+        // CHECK FILE
+        // ====================================
+
         if (!req.file) {
+
             return res.status(400).json({
-                message: "No file uploaded"
+
+                message:
+                    "No file uploaded"
+
             });
-        }
-
-        let content = "";
-
-        // Read TXT File
-        if (req.file.mimetype === "text/plain") {
-
-            content = fs.readFileSync(req.file.path, "utf8");
 
         }
 
-        // Read PDF File
-        else if (req.file.mimetype === "application/pdf") {
 
-            const buffer = fs.readFileSync(req.file.path);
+        console.log(
+            "Uploaded file:",
+            req.file.originalname
+        );
 
-            const pdfData = await pdf(buffer);
 
-            content = pdfData.text;
+        // ====================================
+        // EXTRACT TEXT
+        // ====================================
+
+        const content =
+            await extractText(
+                req.file
+            );
+
+
+        // ====================================
+        // CHECK EXTRACTED CONTENT
+        // ====================================
+
+        if (!content || !content.trim()) {
+
+            return res.status(400).json({
+
+                message:
+                    "Could not extract readable text from this document."
+
+            });
 
         }
 
-        // Save Document
-        const [documentResult] = await db.query(
+
+        console.log(
+            "Text extracted successfully."
+        );
+
+        console.log(
+            "Text length:",
+            content.length
+        );
+
+
+        // ====================================
+        // SAVE DOCUMENT
+        // ====================================
+
+        const [
+            documentResult
+        ] = await db.query(
 
             `INSERT INTO documents
-            (user_id,title,file_name,file_type,file_size)
+            (
+                user_id,
+                title,
+                file_name,
+                file_type,
+                file_size
+            )
             VALUES (?,?,?,?,?)`,
 
             [
@@ -60,42 +280,78 @@ exports.uploadDocument = async (req, res) => {
 
         );
 
-        const documentId = documentResult.insertId;
 
-        // Split into chunks
+        const documentId =
+            documentResult.insertId;
+
+
+        // ====================================
+        // SPLIT INTO CHUNKS
+        // ====================================
 
         const chunkSize = 500;
 
         const chunks = [];
 
+
         for (
-
             let i = 0;
-
             i < content.length;
-
             i += chunkSize
-
         ) {
 
-            chunks.push(
+            const chunk =
+                content
+                    .substring(
+                        i,
+                        i + chunkSize
+                    )
+                    .trim();
 
-                content.substring(i, i + chunkSize)
 
-            );
+            if (chunk.length > 0) {
+
+                chunks.push(chunk);
+
+            }
 
         }
 
-        // Save Chunks + Embeddings
 
-        for (let i = 0; i < chunks.length; i++) {
+        console.log(
+            "Total chunks:",
+            chunks.length
+        );
 
-            const chunk = chunks[i];
 
-            const [chunkResult] = await db.query(
+        // ====================================
+        // SAVE CHUNKS + EMBEDDINGS
+        // ====================================
+
+        for (
+            let i = 0;
+            i < chunks.length;
+            i++
+        ) {
+
+            const chunk =
+                chunks[i];
+
+
+            // -------------------------------
+            // INSERT CHUNK
+            // -------------------------------
+
+            const [
+                chunkResult
+            ] = await db.query(
 
                 `INSERT INTO document_chunks
-                (document_id,chunk_text,chunk_number)
+                (
+                    document_id,
+                    chunk_text,
+                    chunk_number
+                )
                 VALUES (?,?,?)`,
 
                 [
@@ -110,21 +366,41 @@ exports.uploadDocument = async (req, res) => {
 
             );
 
-            const chunkId = chunkResult.insertId;
 
-            const embedding = await generateEmbedding(chunk);
+            const chunkId =
+                chunkResult.insertId;
+
+
+            // -------------------------------
+            // GENERATE EMBEDDING
+            // -------------------------------
+
+            const embedding =
+                await generateEmbedding(
+                    chunk
+                );
+
+
+            // -------------------------------
+            // SAVE EMBEDDING
+            // -------------------------------
 
             await db.query(
 
                 `INSERT INTO document_embeddings
-                (chunk_id,embedding)
+                (
+                    chunk_id,
+                    embedding
+                )
                 VALUES (?,?)`,
 
                 [
 
                     chunkId,
 
-                    JSON.stringify(embedding)
+                    JSON.stringify(
+                        embedding
+                    )
 
                 ]
 
@@ -132,25 +408,38 @@ exports.uploadDocument = async (req, res) => {
 
         }
 
+
+        // ====================================
+        // SUCCESS
+        // ====================================
+
         res.status(200).json({
 
-            message: "Document uploaded successfully",
+            message:
+                "Document uploaded successfully",
 
             documentId,
 
-            totalChunks: chunks.length
+            totalChunks:
+                chunks.length
 
         });
 
     }
 
+
     catch (error) {
 
-        console.log(error);
+        console.error(
+            "Upload Error:",
+            error
+        );
+
 
         res.status(500).json({
 
-            message: error.message
+            message:
+                error.message
 
         });
 
@@ -158,15 +447,21 @@ exports.uploadDocument = async (req, res) => {
 
 };
 
+
 // ============================================
-// Get All Documents
+// GET ALL DOCUMENTS
 // ============================================
 
-exports.getDocuments = async (req, res) => {
+exports.getDocuments = async (
+    req,
+    res
+) => {
 
     try {
 
-        const [documents] = await db.query(
+        const [
+            documents
+        ] = await db.query(
 
             `SELECT
                 document_id,
@@ -186,6 +481,7 @@ exports.getDocuments = async (req, res) => {
 
         );
 
+
         res.status(200).json({
 
             documents
@@ -194,13 +490,19 @@ exports.getDocuments = async (req, res) => {
 
     }
 
+
     catch (error) {
 
-        console.log(error);
+        console.error(
+            "Get Documents Error:",
+            error
+        );
+
 
         res.status(500).json({
 
-            message: error.message
+            message:
+                error.message
 
         });
 
@@ -208,51 +510,37 @@ exports.getDocuments = async (req, res) => {
 
 };
 
+
 // ============================================
-// Delete Document
+// DELETE DOCUMENT
 // ============================================
 
-exports.deleteDocument = async (req, res) => {
+exports.deleteDocument = async (
+    req,
+    res
+) => {
 
     try {
 
-        const { id } = req.params;
+        const {
+            id
+        } = req.params;
 
-        // Get all chunks belonging to this document
-        const [chunks] = await db.query(
 
-            "SELECT chunk_id FROM document_chunks WHERE document_id = ?",
+        // ====================================
+        // CHECK DOCUMENT BELONGS TO USER
+        // ====================================
 
-            [id]
+        const [
+            documents
+        ] = await db.query(
 
-        );
-
-        // Delete embeddings
-        for (const chunk of chunks) {
-
-            await db.query(
-
-                "DELETE FROM document_embeddings WHERE chunk_id = ?",
-
-                [chunk.chunk_id]
-
-            );
-
-        }
-
-        // Delete chunks
-        await db.query(
-
-            "DELETE FROM document_chunks WHERE document_id = ?",
-
-            [id]
-
-        );
-
-        // Delete document
-        await db.query(
-
-            "DELETE FROM documents WHERE document_id = ? AND user_id = ?",
+            `SELECT
+                document_id,
+                file_name
+            FROM documents
+            WHERE document_id = ?
+            AND user_id = ?`,
 
             [
 
@@ -264,21 +552,180 @@ exports.deleteDocument = async (req, res) => {
 
         );
 
+
+        if (
+            documents.length === 0
+        ) {
+
+            return res.status(404).json({
+
+                message:
+                    "Document not found"
+
+            });
+
+        }
+
+
+        const fileName =
+            documents[0].file_name;
+
+
+        // ====================================
+        // GET CHUNKS
+        // ====================================
+
+        const [
+            chunks
+        ] = await db.query(
+
+            `SELECT chunk_id
+             FROM document_chunks
+             WHERE document_id = ?`,
+
+            [
+
+                id
+
+            ]
+
+        );
+
+
+        // ====================================
+        // DELETE EMBEDDINGS
+        // ====================================
+
+        for (
+            const chunk of chunks
+        ) {
+
+            await db.query(
+
+                `DELETE FROM document_embeddings
+                 WHERE chunk_id = ?`,
+
+                [
+
+                    chunk.chunk_id
+
+                ]
+
+            );
+
+        }
+
+
+        // ====================================
+        // DELETE CHAT HISTORY
+        // ====================================
+
+        await db.query(
+
+            `DELETE FROM chat_history
+             WHERE document_id = ?`,
+
+            [
+
+                id
+
+            ]
+
+        );
+
+
+        // ====================================
+        // DELETE CHUNKS
+        // ====================================
+
+        await db.query(
+
+            `DELETE FROM document_chunks
+             WHERE document_id = ?`,
+
+            [
+
+                id
+
+            ]
+
+        );
+
+
+        // ====================================
+        // DELETE DOCUMENT
+        // ====================================
+
+        await db.query(
+
+            `DELETE FROM documents
+             WHERE document_id = ?
+             AND user_id = ?`,
+
+            [
+
+                id,
+
+                req.user.id
+
+            ]
+
+        );
+
+
+        // ====================================
+        // DELETE PHYSICAL FILE
+        // ====================================
+
+        if (fileName) {
+
+            const filePath =
+                path.join(
+                    __dirname,
+                    "../uploads",
+                    fileName
+                );
+
+
+            if (
+                fs.existsSync(filePath)
+            ) {
+
+                fs.unlinkSync(
+                    filePath
+                );
+
+            }
+
+        }
+
+
+        // ====================================
+        // SUCCESS
+        // ====================================
+
         res.status(200).json({
 
-            message: "Document deleted successfully"
+            message:
+                "Document deleted successfully"
 
         });
 
     }
 
+
     catch (error) {
 
-        console.log(error);
+        console.error(
+            "Delete Document Error:",
+            error
+        );
+
 
         res.status(500).json({
 
-            message: error.message
+            message:
+                error.message
 
         });
 

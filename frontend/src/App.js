@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -12,91 +13,90 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
 
-  return (
+    return (
 
-    <BrowserRouter>
+        <BrowserRouter>
 
-      <Routes>
+            <Routes>
 
-        {/* Default Route */}
-        <Route
-          path="/"
-          element={<Navigate to="/login" />}
-        />
+                {/* Landing Page */}
+                <Route
+                    path="/"
+                    element={<Landing />}
+                />
 
-        {/* Authentication */}
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+                {/* Authentication */}
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
 
-        <Route
-          path="/register"
-          element={<Register />}
-        />
+                <Route
+                    path="/register"
+                    element={<Register />}
+                />
 
-        {/* Dashboard */}
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
+                {/* Dashboard */}
+                <Route
+                    path="/dashboard"
+                    element={
+                        <ProtectedRoute>
+                            <Dashboard />
+                        </ProtectedRoute>
+                    }
+                />
 
-        {/* Upload */}
-        <Route
-          path="/upload"
-          element={
-            <ProtectedRoute>
-              <Upload />
-            </ProtectedRoute>
-          }
-        />
+                {/* Upload */}
+                <Route
+                    path="/upload"
+                    element={
+                        <ProtectedRoute>
+                            <Upload />
+                        </ProtectedRoute>
+                    }
+                />
 
-        {/* AI Chat */}
-        <Route
-          path="/chat"
-          element={
-            <ProtectedRoute>
-              <Chat />
-            </ProtectedRoute>
-          }
-        />
+                {/* AI Chat */}
+                <Route
+                    path="/chat"
+                    element={
+                        <ProtectedRoute>
+                            <Chat />
+                        </ProtectedRoute>
+                    }
+                />
 
-        {/* Documents */}
-        <Route
-          path="/documents"
-          element={
-            <ProtectedRoute>
-              <Documents />
-            </ProtectedRoute>
-          }
-        />
+                {/* Documents */}
+                <Route
+                    path="/documents"
+                    element={
+                        <ProtectedRoute>
+                            <Documents />
+                        </ProtectedRoute>
+                    }
+                />
 
-        {/* Settings */}
-        <Route
-          path="/settings"
-          element={
-            <ProtectedRoute>
-              <Settings />
-            </ProtectedRoute>
-          }
-        />
+                {/* Settings */}
+                <Route
+                    path="/settings"
+                    element={
+                        <ProtectedRoute>
+                            <Settings />
+                        </ProtectedRoute>
+                    }
+                />
 
-        {/* Invalid Routes */}
-        <Route
-          path="*"
-          element={<Navigate to="/dashboard" />}
-        />
+                {/* Invalid Routes */}
+                <Route
+                    path="*"
+                    element={<Navigate to="/" />}
+                />
 
-      </Routes>
+            </Routes>
 
-    </BrowserRouter>
+        </BrowserRouter>
 
-  );
-
+    );
 }
 
 export default App;

@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { FaFileAlt, FaRobot, FaDatabase, FaUsers } from "react-icons/fa";
+import {
+    FaFileAlt,
+    FaRobot,
+    FaDatabase,
+    FaUsers
+} from "react-icons/fa";
+
 import { useNavigate } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
@@ -58,9 +64,15 @@ const Dashboard = () => {
 
                 <div className="dashboard-content">
 
+                    {/* =========================
+                        WELCOME
+                    ========================= */}
+
                     <div className="welcome-section">
 
-                        <h1>Welcome Back 👋</h1>
+                        <h1>
+                            Welcome Back 👋
+                        </h1>
 
                         <p>
                             Manage your AI Document Intelligence System from one place.
@@ -68,43 +80,61 @@ const Dashboard = () => {
 
                     </div>
 
+
+                    {/* =========================
+                        STATISTICS
+                    ========================= */}
+
                     <div className="stats-grid">
 
                         <StatCard
                             title="Documents"
                             value={stats.totalDocuments}
                             icon={<FaFileAlt />}
-                            color="#2563EB"
+                            color="#8B5CF6"
                         />
 
                         <StatCard
                             title="AI Chats"
                             value="0"
                             icon={<FaRobot />}
-                            color="#10B981"
+                            color="#A855F7"
                         />
 
                         <StatCard
                             title="Storage"
-                            value={`${(stats.totalStorage / (1024 * 1024)).toFixed(2)} MB`}
+                            value={`${(
+                                stats.totalStorage /
+                                (1024 * 1024)
+                            ).toFixed(2)} MB`}
                             icon={<FaDatabase />}
-                            color="#F59E0B"
+                            color="#C084FC"
                         />
 
                         <StatCard
                             title="Users"
                             value="1"
                             icon={<FaUsers />}
-                            color="#8B5CF6"
+                            color="#7C3AED"
                         />
 
                     </div>
 
+
+                    {/* =========================
+                        DASHBOARD ROW
+                    ========================= */}
+
                     <div className="dashboard-row">
+
+
+                        {/* QUICK ACTIONS */}
 
                         <div className="dashboard-card">
 
-                            <h2>Quick Actions</h2>
+                            <h2>
+                                Quick Actions
+                            </h2>
 
                             <button
                                 className="primary-btn"
@@ -122,34 +152,43 @@ const Dashboard = () => {
 
                         </div>
 
+
+                        {/* RECENT DOCUMENTS */}
+
                         <div className="dashboard-card">
 
-                            <h2>Recent Documents</h2>
+                            <h2>
+                                Recent Documents
+                            </h2>
 
                             <ul className="document-list">
 
                                 {
+                                    stats.recentDocuments.length === 0
+                                        ? (
 
-                                    stats.recentDocuments.length === 0 ?
-
-                                        (
-
-                                            <li>No Documents Uploaded</li>
-
-                                        )
-
-                                        :
-
-                                        stats.recentDocuments.map((doc) => (
-
-                                            <li key={doc.document_id}>
-
-                                                {doc.title}
-
+                                            <li>
+                                                No Documents Uploaded
                                             </li>
 
-                                        ))
+                                        )
+                                        : (
 
+                                            stats.recentDocuments.map(
+                                                (doc) => (
+
+                                                    <li
+                                                        key={
+                                                            doc.document_id
+                                                        }
+                                                    >
+                                                        {doc.title}
+                                                    </li>
+
+                                                )
+                                            )
+
+                                        )
                                 }
 
                             </ul>

@@ -1,179 +1,230 @@
-/* ==========================================
-   SETTINGS PAGE
-========================================== */
+/* =========================================
+   SETTINGS PAGE - DARK AI THEME
+========================================= */
 
-.settings-page{
+.settings-page {
+  padding: 35px;
 
-    padding:35px;
+  background: #0b0b0f;
 
-    background:#f8fafc;
+  min-height: calc(100vh - 80px);
 
-    min-height:calc(100vh - 80px);
-
+  color: #ffffff;
 }
 
-.settings-page h1{
+/* =========================================
+   PAGE TITLE
+========================================= */
 
-    font-size:34px;
+.settings-page h1 {
+  font-size: 30px;
 
-    font-weight:700;
+  font-weight: 700;
 
-    color:#0f172a;
+  color: #ffffff;
 
-    margin-bottom:30px;
+  margin: 0 0 30px;
 
+  letter-spacing: -0.5px;
 }
 
-/* ==========================================
-   GRID
-========================================== */
+/* =========================================
+   SETTINGS GRID
+========================================= */
 
-.settings-grid{
+.settings-grid {
+  display: grid;
 
-    display:grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(320px, 1fr));
 
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-
-    gap:25px;
-
+  gap: 20px;
 }
 
-/* ==========================================
-   CARD
-========================================== */
+/* =========================================
+   SETTINGS CARD
+========================================= */
 
-.settings-card{
+.settings-card {
+  background: #15151b;
 
-    background:white;
+  border-radius: 18px;
 
-    border-radius:20px;
+  padding: 25px;
 
-    padding:28px;
+  border: 1px solid #292933;
 
-    border:1px solid #e2e8f0;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25);
 
-    box-shadow:0 10px 30px rgba(15,23,42,.06);
-
-    transition:.3s;
-
+  transition: all 0.25s ease;
 }
 
-.settings-card:hover{
+.settings-card:hover {
+  transform: translateY(-3px);
 
-    transform:translateY(-6px);
+  border-color: rgba(139, 92, 246, 0.35);
 
-    box-shadow:0 18px 35px rgba(37,99,235,.12);
-
+  box-shadow:
+    0 16px 35px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(139, 92, 246, 0.05);
 }
 
-.settings-card h2{
+/* =========================================
+   CARD TITLE
+========================================= */
 
-    display:flex;
+.settings-card h2 {
+  display: flex;
 
-    align-items:center;
+  align-items: center;
 
-    gap:12px;
+  gap: 10px;
 
-    font-size:22px;
+  font-size: 19px;
 
-    color:#2563eb;
+  color: #a78bfa;
 
-    margin-bottom:20px;
+  margin: 0 0 18px;
 
+  font-weight: 600;
 }
 
-.settings-card p{
+/* =========================================
+   CARD TEXT
+========================================= */
 
-    font-size:16px;
+.settings-card p {
+  font-size: 14px;
 
-    color:#475569;
+  color: #a1a1aa;
 
-    margin:10px 0;
+  margin: 9px 0;
 
-    line-height:1.8;
-
+  line-height: 1.7;
 }
 
-.settings-card strong{
+/* =========================================
+   STRONG TEXT
+========================================= */
 
-    color:#0f172a;
+.settings-card strong {
+  color: #ffffff;
 
+  font-weight: 600;
 }
 
-.settings-card small{
+/* =========================================
+   SMALL TEXT
+========================================= */
 
-    display:block;
+.settings-card small {
+  display: block;
 
-    margin-top:10px;
+  margin-top: 10px;
 
-    color:#94a3b8;
+  color: #71717a;
 
-    font-size:14px;
+  font-size: 12px;
 
+  line-height: 1.5;
 }
 
-/* ==========================================
+/* =========================================
+   DIVIDER
+========================================= */
+
+.settings-card hr {
+  border: none;
+
+  border-top: 1px solid #292933;
+
+  margin: 18px 0;
+}
+
+/* =========================================
    LOGOUT CARD
-========================================== */
+========================================= */
 
-.logout-card{
+.logout-card {
+  cursor: pointer;
 
-    cursor:pointer;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(127, 29, 29, 0.45),
+      rgba(69, 10, 10, 0.65)
+    );
 
-    background:linear-gradient(135deg,#ef4444,#dc2626);
+  border-color: rgba(239, 68, 68, 0.25);
 
-    color:white;
+  color: #ffffff;
 
+  transition: all 0.25s ease;
 }
 
-.logout-card h2{
-
-    color:white;
-
+.logout-card h2 {
+  color: #f87171;
 }
 
-.logout-card p{
-
-    color:white;
-
+.logout-card p {
+  color: #fca5a5;
 }
 
-.logout-card:hover{
-
-    transform:translateY(-6px);
-
-    box-shadow:0 18px 35px rgba(239,68,68,.35);
-
+.logout-card strong {
+  color: #ffffff;
 }
 
-/* ==========================================
+.logout-card:hover {
+  transform: translateY(-3px);
+
+  border-color: rgba(239, 68, 68, 0.5);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(127, 29, 29, 0.55),
+      rgba(69, 10, 10, 0.75)
+    );
+
+  box-shadow:
+    0 15px 35px rgba(239, 68, 68, 0.15);
+}
+
+/* =========================================
    RESPONSIVE
-========================================== */
+========================================= */
 
-@media(max-width:768px){
+@media (max-width: 768px) {
 
-.settings-page{
+  .settings-page {
+    padding: 20px;
+  }
 
-    padding:20px;
+  .settings-page h1 {
+    font-size: 26px;
+  }
 
-}
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
 
-.settings-page h1{
-
-    font-size:28px;
-
-}
-
-.settings-grid{
-
-    grid-template-columns:1fr;
-
-}
-
-.settings-card{
-
-    padding:22px;
+  .settings-card {
+    padding: 22px;
+  }
 
 }
+
+@media (max-width: 480px) {
+
+  .settings-page {
+    padding: 15px;
+  }
+
+  .settings-card {
+    padding: 18px;
+
+    border-radius: 15px;
+  }
 
 }

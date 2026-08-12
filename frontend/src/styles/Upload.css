@@ -1,193 +1,328 @@
-/* ===========================
-   Upload Page
-=========================== */
+/* =========================================
+   UPLOAD PAGE - DARK AI THEME
+========================================= */
 
-.upload-page{
-    padding:40px;
-    background:#f8fafc;
-    min-height:100vh;
+.upload-page {
+  padding: 35px;
+
+  background: #0b0b0f;
+
+  min-height: calc(100vh - 80px);
+
+  color: #ffffff;
 }
 
-.upload-page h1{
-    font-size:36px;
-    color:#0f172a;
-    margin-bottom:10px;
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.upload-page h1 {
+  font-size: 30px;
+
+  font-weight: 700;
+
+  color: #ffffff;
+
+  margin: 0 0 8px;
+
+  letter-spacing: -0.5px;
 }
 
-.upload-page p{
-    color:#64748b;
-    margin-bottom:30px;
-    font-size:16px;
+.upload-page > p {
+  color: #a1a1aa;
+
+  margin: 0 0 28px;
+
+  font-size: 14px;
 }
 
-/* ===========================
-   Upload Box
-=========================== */
+/* =========================================
+   UPLOAD BOX
+========================================= */
 
-.upload-box{
+.upload-box {
+  width: 100%;
 
-    width:100%;
+  height: 320px;
 
-    height:320px;
+  border: 1.5px dashed #4c4c5a;
 
-    border:3px dashed #2563eb;
+  border-radius: 20px;
 
-    border-radius:20px;
+  background: #15151b;
 
-    background:white;
+  display: flex;
 
-    display:flex;
+  flex-direction: column;
 
-    flex-direction:column;
+  justify-content: center;
 
-    justify-content:center;
+  align-items: center;
 
-    align-items:center;
+  cursor: pointer;
 
-    cursor:pointer;
+  transition: all 0.3s ease;
 
-    transition:.3s;
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.25);
 
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* Purple glow */
+
+.upload-box::before {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  background: rgba(139, 92, 246, 0.06);
+
+  border-radius: 50%;
+
+  filter: blur(50px);
+
+  pointer-events: none;
+}
+
+.upload-box:hover {
+  background: #19191f;
+
+  border-color: #8b5cf6;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(139, 92, 246, 0.08);
+}
+
+/* =========================================
+   UPLOAD ICON
+========================================= */
+
+.upload-box h2 {
+  font-size: 55px;
+
+  margin: 0 0 12px;
+
+  position: relative;
+
+  z-index: 1;
+
+  filter:
+    drop-shadow(0 0 15px rgba(139, 92, 246, 0.25));
+}
+
+/* =========================================
+   UPLOAD TITLE
+========================================= */
+
+.upload-box h3 {
+  color: #ffffff;
+
+  margin: 0 0 8px;
+
+  font-size: 21px;
+
+  font-weight: 600;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+/* =========================================
+   UPLOAD DESCRIPTION
+========================================= */
+
+.upload-box p {
+  color: #71717a;
+
+  margin: 0;
+
+  font-size: 14px;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+/* =========================================
+   SELECTED FILE
+========================================= */
+
+.selected-file {
+  margin-top: 20px;
+
+  background: #15151b;
+
+  color: #d4d4d8;
+
+  border: 1px solid #292933;
+
+  border-left: 4px solid #8b5cf6;
+
+  padding: 16px 18px;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.2);
+
+  font-size: 14px;
+
+  transition: all 0.25s ease;
+}
+
+.selected-file:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+
+  border-left-color: #8b5cf6;
+
+  background: #1a1a21;
+}
+
+/* =========================================
+   UPLOAD BUTTON
+========================================= */
+
+.upload-btn {
+  margin-top: 25px;
+
+  width: 100%;
+
+  padding: 14px 18px;
+
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #8b5cf6
+  );
+
+  color: #ffffff;
+
+  border: none;
+
+  border-radius: 12px;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  box-shadow:
+    0 8px 20px rgba(139, 92, 246, 0.15);
+}
+
+.upload-btn:hover {
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #a855f7
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(139, 92, 246, 0.25);
+}
+
+.upload-btn:active {
+  transform: translateY(0);
+}
+
+.upload-btn:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.success-box {
+  margin-top: 20px;
+
+  background: rgba(34, 197, 94, 0.08);
+
+  color: #86efac;
+
+  border: 1px solid rgba(34, 197, 94, 0.25);
+
+  padding: 15px 17px;
+
+  border-radius: 12px;
+
+  font-weight: 500;
+
+  font-size: 14px;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .upload-page {
+    padding: 20px;
+  }
+
+  .upload-page h1 {
+    font-size: 26px;
+  }
+
+  .upload-box {
+    height: 250px;
+  }
+
+  .upload-box h2 {
+    font-size: 45px;
+  }
+
+  .upload-box h3 {
+    font-size: 18px;
+  }
 
 }
 
-.upload-box:hover{
+@media (max-width: 480px) {
 
-    background:#eff6ff;
+  .upload-page {
+    padding: 15px;
+  }
 
-    transform:translateY(-4px);
+  .upload-box {
+    height: 220px;
 
-}
+    padding: 20px;
 
-.upload-box h2{
+    text-align: center;
+  }
 
-    font-size:70px;
+  .upload-box h2 {
+    font-size: 40px;
+  }
 
-    margin-bottom:15px;
-
-}
-
-.upload-box h3{
-
-    color:#0f172a;
-
-    margin-bottom:10px;
-
-    font-size:28px;
-
-}
-
-.upload-box p{
-
-    color:#64748b;
-
-}
-
-/* ===========================
-   Selected File
-=========================== */
-
-.selected-file{
-
-    margin-top:25px;
-
-    background:white;
-
-    border-left:6px solid #2563eb;
-
-    padding:18px;
-
-    border-radius:12px;
-
-    box-shadow:0 8px 18px rgba(0,0,0,.05);
-
-}
-
-/* ===========================
-   Upload Button
-=========================== */
-
-.upload-btn{
-
-    margin-top:30px;
-
-    width:100%;
-
-    padding:16px;
-
-    background:#2563eb;
-
-    color:white;
-
-    border:none;
-
-    border-radius:12px;
-
-    font-size:17px;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-.upload-btn:hover{
-
-    background:#1d4ed8;
-
-}
-
-/* ===========================
-   Success Message
-=========================== */
-
-.success-box{
-
-    margin-top:25px;
-
-    background:#dcfce7;
-
-    color:#166534;
-
-    border:1px solid #86efac;
-
-    padding:16px;
-
-    border-radius:10px;
-
-    font-weight:600;
-
-}
-
-/* ===========================
-   Responsive
-=========================== */
-
-@media(max-width:768px){
-
-.upload-page{
-
-padding:20px;
-
-}
-
-.upload-box{
-
-height:250px;
-
-}
-
-.upload-page h1{
-
-font-size:28px;
-
-}
-
-.upload-box h2{
-
-font-size:50px;
-
-}
+  .upload-box p {
+    font-size: 13px;
+  }
 
 }
